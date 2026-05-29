@@ -27,29 +27,29 @@ const visibleOccasions = computed(() => {
 </script>
 
 <template>
-    <section class="mx-auto max-w-475 px-4 sm:px-6">
+    <section class="mx-auto max-w-350 px-4 sm:px-6">
         <div class="flex h-full flex-col pt-8">
             <div class="flex items-center justify-between gap-4">
-                <h2 class="text-left text-3xl font-semibold tracking-tight text-white lg:text-4xl">
+                <h2 class="text-left text-2xl font-semibold tracking-tight text-white md:text-3xl">
                     Популярні приводи
                 </h2>
 
                 <button @click="isAllOccasionsShown = !isAllOccasionsShown"
-                    class="hidden shrink-0 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10 md:inline-flex xl:hidden">
+                    class="hidden shrink-0 whitespace-nowrap rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/10 md:inline-flex xl:hidden">
                     {{ isAllOccasionsShown ? 'Приховати' : 'Показати більше' }}
                 </button>
             </div>
 
-            <!-- Mobile: all cards with horizontal scroll -->
-            <div class="mt-6 flex gap-4 overflow-x-auto pb-4 md:hidden">
+            <!-- Mobile -->
+            <div class="mt-5 flex gap-4 overflow-x-auto pb-4 md:hidden">
                 <div v-for="occasion in occasions" :key="occasion.name"
-                    class="group flex min-w-65 flex-col overflow-hidden rounded-lg border border-[#2a241d] bg-[#1a1f28]/50 transition-transform hover:scale-[1.02]">
+                    class="group flex min-w-62.5 flex-col overflow-hidden rounded-lg border border-white/10 bg-[#1a1f28]/50 transition-transform hover:scale-[1.02]">
                     <div class="aspect-4/3 w-full overflow-hidden">
                         <img :src="occasion.image" :alt="occasion.name"
                             class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
                     </div>
 
-                    <div class="relative -mt-6 min-h-30 bg-[#1a1f28]/70 px-4 py-3 backdrop-blur-md">
+                    <div class="relative -mt-5 min-h-27 bg-[#1a1f28]/75 px-4 py-3 backdrop-blur-md">
                         <h3 class="text-base font-medium text-white">
                             {{ occasion.name }}
                         </h3>
@@ -61,43 +61,44 @@ const visibleOccasions = computed(() => {
                 </div>
             </div>
 
-            <!-- md to xl: 3 cards / all cards with animation -->
+            <!-- md to xl -->
             <TransitionGroup tag="div" name="occasion-list"
-                class="mt-6 hidden md:grid md:grid-cols-3 md:gap-6 xl:hidden">
+                class="mt-5 hidden md:grid md:grid-cols-3 md:gap-5 xl:hidden">
                 <div v-for="occasion in visibleOccasions" :key="occasion.name"
-                    class="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#2a241d] bg-[#1a1f28]/50 transition-transform hover:scale-[1.02]">
+                    class="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-white/10 bg-[#1a1f28]/50 transition-transform hover:scale-[1.02]">
                     <div class="aspect-4/3 w-full overflow-hidden">
                         <img :src="occasion.image" :alt="occasion.name"
                             class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
                     </div>
 
-                    <div class="relative -mt-6 min-h-30 bg-[#1a1f28]/70 px-4 py-3 backdrop-blur-md">
-                        <h3 class="text-base font-medium text-white sm:text-lg">
+                    <div class="relative -mt-5 min-h-27 bg-[#1a1f28]/75 px-4 py-3 backdrop-blur-md">
+                        <h3 class="text-base font-medium text-white">
                             {{ occasion.name }}
                         </h3>
 
-                        <p class="mt-1 text-sm leading-5 text-gray-400 sm:text-base">
+                        <p class="mt-1 text-sm leading-5 text-gray-400">
                             {{ occasion.description }}
                         </p>
                     </div>
                 </div>
             </TransitionGroup>
 
-            <!-- xl and up: always all cards -->
-            <div class="mt-6 hidden gap-6 xl:grid xl:grid-cols-6">
+            <!-- xl and up -->
+            <div class="mt-5 hidden gap-4 xl:grid xl:grid-cols-6">
                 <div v-for="occasion in occasions" :key="occasion.name"
-                    class="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#2a241d] bg-[#1a1f28]/50 transition-transform hover:scale-[1.02]">
+                    class="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-white/10 bg-[#1a1f28]/50 transition-transform hover:scale-[1.02]">
                     <div class="aspect-4/3 w-full overflow-hidden">
                         <img :src="occasion.image" :alt="occasion.name"
                             class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
                     </div>
 
-                    <div class="flex min-h-34 flex-1 flex-col border-t border-white/5 bg-[#1a1f28]/80 px-4 py-3">
-                        <h3 class="text-base font-medium text-white sm:text-lg">
+                    <div
+                        class="relative -mt-5 flex min-h-30 flex-1 flex-col bg-[#1a1f28]/75 px-3 py-3 backdrop-blur-md">
+                        <h3 class="text-sm font-medium text-white 2xl:text-base">
                             {{ occasion.name }}
                         </h3>
 
-                        <p class="mt-1 text-sm leading-5 text-gray-400 sm:text-base">
+                        <p class="mt-1 text-sm leading-5 text-gray-400">
                             {{ occasion.description }}
                         </p>
                     </div>

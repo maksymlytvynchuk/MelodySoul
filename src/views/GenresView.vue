@@ -77,168 +77,168 @@ const genres = [
 </script>
 
 <template>
-    <div class="min-h-screen bg-[#07080b] text-white">
+    <section class="min-h-screen bg-[#07080b] text-white">
         <Navbar />
 
-        <main class="relative overflow-hidden">
-            <div class="pointer-events-none absolute inset-0">
-                <div class="absolute left-[-12%] top-20 h-[420px] w-[420px] rounded-full bg-violet-600/15 blur-[130px]">
-                </div>
-                <div
-                    class="absolute right-[-10%] top-64 h-[560px] w-[560px] rounded-full bg-fuchsia-500/10 blur-[150px]">
-                </div>
-                <div
-                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.12),transparent_45%)]">
+    <!-- <main class="relative overflow-hidden"> -->
+        <div class="pointer-events-none absolute inset-0">
+            <div class="absolute left-[-12%] top-24 h-110 w-110 rounded-full bg-violet-600/12 blur-[130px]"></div>
+            <div class="absolute right-[-8%] top-28 h-140 w-140 rounded-full bg-fuchsia-500/10 blur-[150px]"></div>
+            <div
+                class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.12),transparent_48%)]">
+            </div>
+        </div>
+
+        <div class="relative mx-auto max-w-350 px-4 mt-10 sm:px-6 lg:mt-14">
+            <div class="max-w-5xl">
+                <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                    Жанри
+                </h1>
+
+                <div class="mt-6 space-y-3 text-base leading-7 text-white/70 md:text-lg md:leading-8">
+                    <p>
+                        Ми створюємо пісні у різних стилях — від ніжної лірики до сучасного хіп-хопу.
+                    </p>
+
+                    <p>
+                        Кожен трек адаптується під вашу історію, настрій та побажання.
+                        <span class="text-violet-400">♫</span>
+                    </p>
                 </div>
             </div>
 
-            <section class="relative mx-auto max-w-475 px-4 py-14 sm:px-6 lg:py-20">
-                <div class="max-w-5xl">
-                    <h1 class="text-5xl font-bold tracking-tight text-white md:text-7xl">
-                        Жанри
-                    </h1>
+            <h2 class="mt-12 text-xl font-semibold text-white md:text-2xl">
+                Популярні жанри:
+            </h2>
 
-                    <div class="mt-8 space-y-4 text-lg leading-8 text-white/70 md:text-2xl md:leading-10">
-                        <p>
-                            Ми створюємо пісні у різних стилях — від ніжної лірики до сучасного хіп-хопу.
+            <div class="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-7">
+                <article v-for="genre in genres" :key="genre.title"
+                    class="group relative grid min-h-75 overflow-hidden rounded-xl border border-white/10 bg-[#10131a]/80 transition hover:-translate-y-1 hover:border-violet-400/30 md:h-72.5 md:grid-cols-2 lg:h-70 xl:h-65">
+
+
+                    <!-- TEXT SIDE -->
+                    <div
+                        class="relative z-10 flex h-full min-w-0 flex-col justify-center px-5 py-6 sm:px-7 md:bg-[#090b10]">
+                        <div class="mb-6 text-violet-400">
+                            <svg v-if="genre.icon === 'mic'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" class="h-8 w-8 md:h-9 md:w-9">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8" />
+                            </svg>
+
+                            <svg v-else-if="genre.icon === 'flame'" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                class="h-8 w-8 md:h-9 md:w-9">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M8.5 14.5A4.5 4.5 0 0 0 12 22a7 7 0 0 0 7-7c0-5-4-8-4-12-3 2-5 5-5 9-1.5-1-2.5-2.5-2.5-4.5C5 9.5 5 12 8.5 14.5Z" />
+                            </svg>
+
+                            <svg v-else-if="genre.icon === 'heart'" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                class="h-8 w-8 md:h-9 md:w-9">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" />
+                            </svg>
+
+                            <svg v-else-if="genre.icon === 'moon'" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                class="h-8 w-8 md:h-9 md:w-9">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z" />
+                            </svg>
+
+                            <svg v-else-if="genre.icon === 'piano'" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                class="h-8 w-8 md:h-9 md:w-9">
+                                <rect x="3" y="4" width="18" height="16" rx="2" />
+                                <path d="M8 4v16M12 4v16M16 4v16" />
+                            </svg>
+
+                            <svg v-else-if="genre.icon === 'globe'" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                class="h-8 w-8 md:h-9 md:w-9">
+                                <circle cx="12" cy="12" r="9" />
+                                <path
+                                    d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" />
+                            </svg>
+
+                            <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" class="h-8 w-8 md:h-9 md:w-9">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
+                                <circle cx="6" cy="18" r="3" />
+                                <circle cx="18" cy="16" r="3" />
+                            </svg>
+                        </div>
+
+                        <h3 class="text-lg font-semibold text-white md:text-xl">
+                            {{ genre.title }}
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-6 text-white/70 md:text-base md:leading-7">
+                            {{ genre.description }}
                         </p>
 
-                        <p>
-                            Кожен трек адаптується під вашу історію, настрій та побажання.
-                            <span class="text-violet-400">♫</span>
-                        </p>
                     </div>
+                    <!-- IMAGE SIDE -->
+                    <div class="absolute inset-0 md:relative md:h-full md:min-h-0">
+                        <img :src="genre.image" :alt="genre.title"
+                            class="h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 md:opacity-80">
+
+                        <div class="absolute inset-0 bg-[#090b10]/70 md:hidden"></div>
+
+                        <div
+                            class="hidden absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-[#090b10] via-[#090b10]/70 to-transparent md:block">
+                        </div>
+
+                        <div
+                            class="absolute inset-0 bg-linear-to-b from-[#090b10]/30 via-transparent to-[#090b10]/80 md:from-transparent md:via-transparent md:to-[#090b10]/35">
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div
+                class="mt-8 flex flex-col gap-5 rounded-xl border border-violet-400/15 bg-white/3 px-5 py-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="text-3xl leading-none text-violet-400 md:text-4xl">✦</div>
+
+                    <p class="max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+                        А якщо ви не знаєте, який стиль обрати — ми допоможемо підібрати жанр саме під вашу історію
+                        та емоції.
+                    </p>
                 </div>
 
-                <h2 class="mt-14 text-2xl font-semibold text-white md:text-3xl">
-                    Популярні жанри:
+                <div class="hidden min-w-65 justify-end xl:flex">
+                    <div
+                        class="flex h-20 items-center gap-1.5 rounded-lg px-4 drop-shadow-[0_0_18px_rgba(168,85,247,0.65)]">
+                        <span v-for="(height, index) in waveBars" :key="index"
+                            class="w-1 rounded-full bg-linear-to-b from-violet-400 via-violet-500 to-fuchsia-500"
+                            :style="{ height: `${height}px` }"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <h2 class="text-xl font-semibold text-white md:text-2xl">
+                    Готові створити свій трек?
                 </h2>
 
-                <div class="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-7">
-                    <article v-for="genre in genres" :key="genre.title"
-                        class="group grid h-[300px] overflow-hidden rounded-xl border border-white/10 bg-[#10131a]/80 transition hover:-translate-y-1 hover:border-violet-400/30 grid-cols-2 lg:h-[280px] xl:h-[260px]">
-                        <!-- TEXT SIDE -->
-                        <div
-                            class="relative z-10 flex h-full min-w-0 flex-col justify-center bg-[#090b10] px-6 py-6 sm:px-8">
-                            <div class="mb-6 text-violet-400">
-                                <svg v-if="genre.icon === 'mic'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" class="h-10 w-10">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8" />
-                                </svg>
+                <p class="mt-3 text-sm text-white/60 md:text-base">
+                    Розкажіть нам свою історію, а ми зробимо з неї пісню.
+                </p>
 
-                                <svg v-else-if="genre.icon === 'flame'" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    class="h-10 w-10">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M8.5 14.5A4.5 4.5 0 0 0 12 22a7 7 0 0 0 7-7c0-5-4-8-4-12-3 2-5 5-5 9-1.5-1-2.5-2.5-2.5-4.5C5 9.5 5 12 8.5 14.5Z" />
-                                </svg>
-
-                                <svg v-else-if="genre.icon === 'heart'" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    class="h-10 w-10">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" />
-                                </svg>
-
-                                <svg v-else-if="genre.icon === 'moon'" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    class="h-10 w-10">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z" />
-                                </svg>
-
-                                <svg v-else-if="genre.icon === 'piano'" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    class="h-10 w-10">
-                                    <rect x="3" y="4" width="18" height="16" rx="2" />
-                                    <path d="M8 4v16M12 4v16M16 4v16" />
-                                </svg>
-
-                                <svg v-else-if="genre.icon === 'globe'" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    class="h-10 w-10">
-                                    <circle cx="12" cy="12" r="9" />
-                                    <path
-                                        d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" />
-                                </svg>
-
-                                <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2" class="h-10 w-10">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
-                                    <circle cx="6" cy="18" r="3" />
-                                    <circle cx="18" cy="16" r="3" />
-                                </svg>
-                            </div>
-
-                            <h3 class="text-xl font-semibold text-white md:text-2xl">
-                                {{ genre.title }}
-                            </h3>
-
-                            <p class="mt-5 line-clamp-4 text-base leading-7 text-white/65 md:text-lg">
-                                {{ genre.description }}
-                            </p>
-                        </div>
-
-                        <!-- IMAGE SIDE -->
-                        <div class="relative h-full min-h-0 overflow-hidden">
-                            <img :src="genre.image" :alt="genre.title"
-                                class="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105">
-
-                            <!-- smooth transition between text and image -->
-                            <div
-                                class="absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-[#090b10] via-[#090b10]/70 to-transparent">
-                            </div>
-
-                            <div
-                                class="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-[#090b10]/35">
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <div
-                    class="mt-8 flex flex-col gap-5 rounded-xl border border-violet-400/15 bg-white/[0.03] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-                    <div class="flex items-start gap-5">
-                        <div class="text-4xl text-violet-400">✦</div>
-
-                        <p class="max-w-3xl text-lg leading-8 text-white/75 md:text-2xl">
-                            А якщо ви не знаєте, який стиль обрати — ми допоможемо підібрати жанр саме під вашу історію
-                            та емоції.
-                        </p>
-                    </div>
-
-                    <div class="hidden min-w-[260px] justify-end md:flex">
-                        <div
-                            class="flex h-20 items-center gap-1.5 rounded-lg px-4 drop-shadow-[0_0_18px_rgba(168,85,247,0.65)]">
-                            <span v-for="(height, index) in waveBars" :key="index"
-                                class="w-1 rounded-full bg-linear-to-b from-violet-400 via-violet-500 to-fuchsia-500"
-                                :style="{ height: `${height}px` }"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-12 text-center">
-                    <h2 class="text-2xl font-semibold text-white md:text-3xl">
-                        Готові створити свій трек?
-                    </h2>
-
-                    <p class="mt-3 text-base text-white/60 md:text-lg">
-                        Розкажіть нам свою історію, а ми зробимо з неї пісню.
-                    </p>
-
-                    <button @click="isOrderContactOpen = true"
-                        class="mt-7 rounded-xl bg-linear-to-r from-violet-600 to-violet-500 px-10 py-4 text-base font-semibold text-white transition hover:scale-105 hover:from-violet-500 hover:to-violet-400">
-                        Замовити пісню
-                    </button>
-                </div>
-            </section>
-        </main>
+                <button @click="isOrderContactOpen = true"
+                    class="mt-6 inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-linear-to-r from-violet-600 to-violet-500 px-7 py-3.5 text-sm font-semibold text-white transition hover:scale-105 hover:from-violet-500 hover:to-violet-400 md:px-9 md:text-base">
+                    Замовити пісню
+                </button>
+            </div>
+        </div>
+    <!-- </main> -->
 
         <Footer />
 
         <OrderContactModal v-model:open="isOrderContactOpen" />
-    </div>
+    </section>
 </template>

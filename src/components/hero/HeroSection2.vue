@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, nextTick, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
 import WaveSurfer from 'wavesurfer.js'
@@ -51,12 +51,12 @@ const tracks = [
   },
 ]
 
-const avatars = [
-  'https://i.pravatar.cc/40?img=1',
-  'https://i.pravatar.cc/40?img=2',
-  'https://i.pravatar.cc/40?img=3',
-  'https://i.pravatar.cc/40?img=4',
-]
+// const avatars = [
+//   'https://i.pravatar.cc/40?img=1',
+//   'https://i.pravatar.cc/40?img=2',
+//   'https://i.pravatar.cc/40?img=3',
+//   'https://i.pravatar.cc/40?img=4',
+// ]
 
 const isOrderContactOpen = ref(false)
 
@@ -98,6 +98,11 @@ const createWaveSurfer = (container) => {
     interact: true,
   })
 }
+
+onBeforeUnmount(() => {
+  mainWaveSurfer.value?.destroy()
+  modalWaveSurfer.value?.destroy()
+})
 
 onMounted(() => {
   // MAIN PLAYER
@@ -174,12 +179,17 @@ const changeModalTrack = (track) => {
 
   if (!modalWaveSurfer.value) return
 
+  modalIsPlaying.value = false
+
   modalWaveSurfer.value.load(
     track.src,
     track.peaks
   )
 
-  modalIsPlaying.value = false
+  modalWaveSurfer.value.once('ready', async () => {
+    await modalWaveSurfer.value.play()
+    modalIsPlaying.value = true
+  })
 }
 
 function formatTime(sec) {
@@ -195,11 +205,11 @@ function formatTime(sec) {
 
 <template>
   <section class="overflow-hidden bg-[#07080b] text-white">
-    <div class="hero-bg mx-auto max-w-475 px-4 sm:px-6" :style="{
+    <div class="hero-bg mx-auto max-w-350 px-4 sm:px-6" :style="{
       '--hero-bg-desktop': `url(${heroBgDesktop})`,
       '--hero-bg-mobile': `url(${heroBgMobile})`,
     }">
-      <div class="grid h-full items-stretch gap-10 pt-10 pb-7 md:pt-16 lg:grid-cols-2 lg:gap-16">
+      <div class="grid h-full items-stretch gap-8 pb-7 pt-8 md:pt-12 lg:grid-cols-[1fr_0.95fr] lg:gap-10 xl:gap-12">
         <!-- LEFT -->
         <div>
           <div
@@ -209,7 +219,7 @@ function formatTime(sec) {
             Музика, що говорить за вас
           </div>
 
-          <h1 class="mt-8 text-3xl font-semibold leading-tight sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 class="mt-6 text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
             <span class="block">
               Ваша історія.
             </span>
@@ -219,29 +229,29 @@ function formatTime(sec) {
             </span>
           </h1>
 
-          <p class="mt-8 max-w-xl leading-8 text-white/70 sm:text-base md:text-lg lg:text-xl">
+          <p class="mt-6 max-w-xl text-base leading-7 text-white/70 md:text-lg md:leading-8">
             Створимо унікальну пісню для будь-якої події —
             від дня народження до весілля,
             від визнання в коханні до пам’яті про близьких.
           </p>
 
           <!-- FEATURES -->
-          <div class="mt-10 grid gap-7 sm:grid-cols-2 xl:grid-cols-4">
-            <div v-for="feature in features" :key="feature.name" class="flex items-center">
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div v-for="feature in features" :key="feature.name" class="flex items-center gap-3">
               <img :src="feature.icon_path" alt="feature icon"
-                class="object-contain h-7 w-7 md:h-10 md:w-10 lg:h-12 lg:w-12 xl:h-15 xl:w-15">
+                class="h-7 w-7 object-contain md:h-9 md:w-9 lg:h-10 lg:w-10">
 
-              <span class="text-sm text-white/85 md:text-base lg:text-base 2xl:text-lg">
+              <span class="text-sm text-white/85 md:text-base">
                 {{ feature.name }}
               </span>
             </div>
           </div>
 
           <!-- BUTTONS -->
-          <div class="mt-10 flex flex-col gap-5 xl:flex-row xl:items-center xl:gap-6">
+          <div class="mt-8 flex flex-col gap-5 xl:gap-6">
             <div class="flex flex-col gap-4 sm:flex-row">
               <button @click="isOrderContactOpen = true"
-                class="w-full rounded-2xl bg-linear-to-r from-violet-600 to-violet-500 px-6 py-4 text-base font-medium transition hover:scale-105 sm:w-auto md:px-15 md:py-5 md:text-lg">
+                class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-2xl bg-linear-to-r from-violet-600 to-violet-500 px-5 py-4 text-center text-sm font-medium transition hover:scale-105 sm:w-auto sm:px-6 sm:text-base md:px-10">
                 Замовити пісню
               </button>
 
@@ -249,33 +259,32 @@ function formatTime(sec) {
                 class="w-full rounded-2xl border border-white/10 bg-white/3 px-6 py-4 text-base transition hover:scale-105 hover:bg-white/5 sm:w-auto md:px-15 md:py-5 md:text-lg">
                 Як це працює
               </button> -->
-              <RouterLink :to="{ path: '/', hash: '#how-it-works' }"
-                class="w-full rounded-2xl border border-white/10 bg-white/3 px-6 py-4 text-base transition hover:scale-105 hover:bg-white/5 sm:w-auto md:px-15 md:py-5 md:text-lg">
+              <RouterLink to="/how-it-works"
+                class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-2xl border border-white/10 bg-white/3 px-6 py-4 text-center text-base transition hover:scale-105 hover:bg-white/5 sm:w-auto sm:px-6 sm:text-base md:px-10 md:py-4">
                 Як це працює
               </RouterLink>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+            <div class="flex w-full items-center gap-3 sm:w-auto sm:gap-4">
               <div
-                class="relative overflow-hidden rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-2 backdrop-blur-md">
-                <span class="text-2xl font-extrabold tracking-tight text-white/85 sm:text-3xl">
+                class="relative shrink-0 overflow-hidden rounded-2xl border border-violet-500/30 bg-violet-500/10 px-3 py-2 backdrop-blur-md sm:px-4">
+                <span class="text-xl font-extrabold tracking-tight text-white/85 sm:text-3xl">
                   2200
                 </span>
 
-                <span class="ml-2 text-xl font-semibold text-white/70 sm:text-2xl">
+                <span class="ml-1.5 text-base font-semibold text-white/70 sm:ml-2 sm:text-2xl">
                   грн
                 </span>
 
                 <div
-                  class="absolute left-2 right-2 top-1/2 h-1 -rotate-12 rounded-full bg-pink-500 shadow-[0_0_12px_rgba(236,72,153,0.9)]" />
+                  class="absolute left-2 right-2 top-1/2 h-0.5 -rotate-12 rounded-full bg-pink-500 shadow-[0_0_12px_rgba(236,72,153,0.9)] sm:h-1" />
               </div>
 
-              <div
-                class="flex xl:hidden text-3xl text-fuchsia-400 drop-shadow-[0_0_10px_rgba(217,70,239,0.8)] sm:text-4xl">
+              <div class="flex text-3xl text-fuchsia-400 drop-shadow-[0_0_10px_rgba(217,70,239,0.8)] sm:text-4xl">
                 →
               </div>
 
-              <div class="flex items-xl:px-4 gap-2">
+              <div class="flex items-center gap-2 xl:px-4">
                 <span class="text-2xl font-black text-white drop-shadow-[0_0_18px_rgba(168,85,247,0.9)] sm:text-3xl">
                   1300
                 </span>
@@ -322,15 +331,16 @@ function formatTime(sec) {
         </div>
 
         <!-- RIGHT -->
-        <div class="flex h-full flex-col justify-end">
+        <div class="flex h-full flex-col justify-end lg:items-end">
           <!-- PLAYER -->
-          <div class="relative w-full rounded-[20px] border border-[#1c1c1e] bg-white/4 px-5 py-5 backdrop-blur-xl">
-            <div class="flex min-w-0 flex-col gap-5 xl:flex-row xl:items-center">
+          <div
+            class="relative w-full max-w-150 rounded-[20px] border border-[#1c1c1e] bg-white/4 px-3 py-3 backdrop-blur-xl ">
+            <div class="flex min-w-0 flex-col gap-5 xl:items-center">
               <!-- PLAY -->
               <div
                 class="grid w-full min-w-0 grid-cols-[64px_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-5 xl:flex-1">
                 <button @click="toggleMainPlay"
-                  class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-violet-600 transition hover:scale-105 hover:bg-violet-500 sm:h-18 sm:w-18">
+                  class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-violet-600 transition hover:scale-105 hover:bg-violet-500 sm:h-16 sm:w-16">
                   <Transition mode="out-in" enter-active-class="transition duration-150 ease-out"
                     enter-from-class="scale-75" enter-to-class="scale-100"
                     leave-active-class="transition duration-150 ease-in" leave-from-class="scale-100"
@@ -362,14 +372,14 @@ function formatTime(sec) {
                   </div>
 
                   <!-- WAVEFORM -->
-                  <div ref="mainWaveform" class="waveform h-17.5 w-full min-w-0 overflow-hidden rounded-xl"></div>
+                  <div ref="mainWaveform" class="waveform h-16 w-full min-w-0 overflow-hidden rounded-xl"></div>
                 </div>
               </div>
 
               <!-- RIGHT -->
-              <div class="flex min-w-0 items-center xl:shrink-0">
+              <div class="w-full">
                 <button @click="isPlaylistOpen = !isPlaylistOpen"
-                  class="flex w-full min-w-0 items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10 sm:text-base xl:w-auto">
+                  class="flex w-full min-w-0 items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10 sm:text-base">
                   <span class="truncate">
                     Прослухати більше пісень
                   </span>
@@ -456,17 +466,11 @@ function formatTime(sec) {
                             ">
                           <div class="flex items-center gap-4">
                             <!-- ACTIVE ICON -->
-                            <div class="flex h-12 w-12 items-center justify-center rounded-full" :class="modalTrack.title === track.title
-                              ? 'bg-violet-500'
-                              : 'bg-white/5'
-                              ">
-                              <svg v-if="modalTrack.title === track.title" xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24" fill="white" class="h-6 w-6">
-                                <path d="M8 5v14l11-7z" />
-                              </svg>
-
-                              <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="2" stroke="currentColor" class="h-5 w-5 text-white/70">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-full"
+                              :class="modalTrack.title === track.title ? 'bg-violet-500' : 'bg-white/5'">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor" class="h-5 w-5"
+                                :class="modalTrack.title === track.title ? 'text-white' : 'text-white/70'">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13" />
                                 <circle cx="6" cy="18" r="3" />
                                 <circle cx="18" cy="16" r="3" />
@@ -505,12 +509,12 @@ function formatTime(sec) {
 </template>
 
 <style scoped>
-.waveform ::v-deep wave {
+.waveform :deep(wave) {
   border-radius: 999px;
   overflow: hidden;
 }
 
-.waveform ::v-deep canvas {
+.waveform :deep(canvas) {
   border-radius: 16px;
 }
 

@@ -62,85 +62,94 @@ const occasions = [
 </script>
 
 <template>
-    <section class="relative overflow-hidden bg-[#07080b] text-white">
-        <Navbar />
-        <div class="pointer-events-none absolute inset-0">
-            <div class="absolute left-[-12%] top-16 h-[420px] w-[420px] rounded-full bg-violet-600/12 blur-[130px]">
-            </div>
-            <div class="absolute right-[-10%] top-96 h-[520px] w-[520px] rounded-full bg-fuchsia-500/10 blur-[150px]">
-            </div>
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.10),transparent_45%)]">
-            </div>
+  <section class="relative overflow-hidden bg-[#07080b] text-white">
+    <Navbar />
+
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute left-[-12%] top-24 h-110 w-110 rounded-full bg-violet-600/12 blur-[130px]"></div>
+      <div class="absolute right-[-8%] top-28 h-140 w-140 rounded-full bg-fuchsia-500/10 blur-[150px]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.12),transparent_48%)]"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-350 px-4 mt-10 sm:px-6 lg:mt-14">
+      <div class="max-w-5xl">
+        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Для яких подій
+        </h1>
+
+        <div class="mt-6 space-y-3 text-base leading-7 text-white/75 md:text-lg md:leading-8">
+          <p>
+            Ми створюємо пісні для моментів, які хочеться запамʼятати назавжди
+            <span class="text-violet-400">♥</span>
+          </p>
+
+          <p>
+            Оберіть привід — і ми перетворимо вашу історію на музику.
+          </p>
         </div>
+      </div>
 
-        <div class="relative mx-auto max-w-475 px-4 py-14 sm:px-6 lg:py-20">
-            <div class="max-w-5xl">
-                <h1 class="text-5xl font-bold tracking-tight text-white md:text-7xl">
-                    Для яких подій
-                </h1>
+      <div class="mt-10 grid gap-4 lg:grid-cols-2 lg:gap-5">
+        <article
+          v-for="occasion in occasions"
+          :key="occasion.title"
+          class="group flex items-center min-h-37.5 gap-4 rounded-xl border border-white/10 bg-[#10131a]/75 px-5 py-5 transition hover:-translate-y-1 hover:border-violet-400/35 hover:bg-[#131722] sm:gap-5 sm:px-6"
+        >
+          <div
+            class="flex h-20 w-20 shrink-0 justify-center rounded-full bg-violet-500/10 shadow-[0_0_45px_rgba(139,92,246,0.18)]"
+          >
+            <img
+              :src="occasion.icon"
+              :alt="occasion.title"
+              class="h-20 w-20 object-contain"
+            >
+          </div>
 
-                <div class="mt-8 space-y-3 text-lg leading-8 text-white/75 md:text-2xl md:leading-10">
-                    <p>
-                        Ми створюємо пісні для моментів, які хочеться запамʼятати назавжди
-                        <span class="text-violet-400">♥</span>
-                    </p>
+          <div class="flex min-w-0 flex-col justify-center">
+            <h2 class="text-lg font-semibold leading-tight text-white md:text-xl">
+              {{ occasion.title }}
+            </h2>
 
-                    <p>
-                        Оберіть привід — і ми перетворимо вашу історію на музику.
-                    </p>
-                </div>
+            <p class="mt-2 max-w-md text-sm leading-6 text-white/65 md:text-base md:leading-7">
+              {{ occasion.description }}
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-8 rounded-xl border border-violet-400/35 bg-violet-500/3 px-5 py-5 sm:px-7">
+        <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div class="flex items-start gap-4 md:items-center md:gap-5">
+            <div
+              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-3xl text-violet-400 md:h-16 md:w-16 md:text-4xl"
+            >
+              ✦
             </div>
 
-            <div class="mt-12 grid gap-5 lg:grid-cols-2 lg:gap-6">
-                <article v-for="occasion in occasions" :key="occasion.title"
-                    class="group flex min-h-[190px] gap-6 rounded-xl border border-white/10 bg-[#10131a]/75 px-6 py-6 transition hover:-translate-y-1 hover:border-violet-400/35 hover:bg-[#131722]">
-                    <div
-                        class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-violet-500/10 shadow-[0_0_45px_rgba(139,92,246,0.18)]">
-                        <img :src="occasion.icon" :alt="occasion.title" class="h-24 w-24 object-contain">
-                    </div>
+            <div>
+              <h2 class="text-xl font-semibold text-white md:text-2xl">
+                Не знайшли свій привід?
+              </h2>
 
-                    <div class="flex min-w-0 flex-col justify-center">
-                        <h2 class="text-2xl font-semibold leading-tight text-white">
-                            {{ occasion.title }}
-                        </h2>
-
-                        <p class="mt-3 max-w-md text-lg leading-8 text-white/65">
-                            {{ occasion.description }}
-                        </p>
-                    </div>
-                </article>
+              <p class="mt-2 text-sm leading-6 text-white/65 md:text-base md:leading-7">
+                Ми можемо створити пісню абсолютно для будь-якої історії.
+              </p>
             </div>
+          </div>
 
-            <div class="mt-8 rounded-xl border border-violet-400/35 bg-violet-500/[0.03] px-6 py-6 sm:px-8">
-                <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                    <div class="flex items-center gap-6">
-                        <div
-                            class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-5xl text-violet-400">
-                            ✦
-                        </div>
-
-                        <div>
-                            <h2 class="text-2xl font-semibold text-white md:text-3xl">
-                                Не знайшли свій привід?
-                            </h2>
-
-                            <p class="mt-3 text-base leading-7 text-white/65 md:text-lg">
-                                Ми можемо створити пісню абсолютно для будь-якої історії.
-                            </p>
-                        </div>
-                    </div>
-
-                    <button @click="isOrderContactOpen = true"
-                        class="rounded-xl border border-violet-400 px-8 py-4 text-base font-semibold text-violet-300 transition hover:bg-violet-500 hover:text-white">
-                        Замовити пісню
-                    </button>
-                </div>
-            </div>
+          <button
+            @click="isOrderContactOpen = true"
+            class="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-violet-400 px-6 py-3.5 text-sm font-semibold text-violet-300 transition hover:bg-violet-500 hover:text-white md:px-8 md:text-base"
+          >
+            Замовити пісню
+          </button>
         </div>
+      </div>
+    </div>
 
-        <HowItWork />
-        <Footer />
+    <HowItWork />
+    <Footer />
 
-        <OrderContactModal v-model:open="isOrderContactOpen" />
-    </section>
+    <OrderContactModal v-model:open="isOrderContactOpen" />
+  </section>
 </template>

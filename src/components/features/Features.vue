@@ -13,19 +13,19 @@ const features = [
 </script>
 
 <template>
-    <section class="mx-auto mt-6 mb-6 max-w-475 px-4 sm:px-6">
-        <div class="grid gap-4 rounded-lg border border-[#2a241d] bg-[#1a1f28]/50 p-4 sm:grid-cols-2 xl:grid-cols-4">
+    <section class="mx-auto mb-6 mt-6 max-w-350 px-4 sm:px-6">
+        <div class="grid gap-3 rounded-lg border border-white/10 bg-[#1a1f28]/50 p-4 sm:grid-cols-2 xl:grid-cols-4">
             <div v-for="feature in features" :key="feature.name"
-                class="flex items-center gap-4 rounded-lg px-4 py-3 md:min-w-0">
+                class="flex min-w-0 items-center gap-3 rounded-lg px-3 py-3">
                 <img :src="feature.icon_path" :alt="feature.name"
-                    class="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16 lg:h-17 lg:w-17">
+                    class="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14">
 
                 <div class="min-w-0">
-                    <h3 class="text-base font-medium text-white sm:text-lg">
+                    <h3 class="text-base font-medium leading-snug text-white">
                         {{ feature.name }}
                     </h3>
 
-                    <p class="mt-1 text-sm leading-5 text-gray-400 sm:text-base">
+                    <p class="mt-1 text-sm leading-5 text-gray-400">
                         {{ feature.description }}
                     </p>
                 </div>

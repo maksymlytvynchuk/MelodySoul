@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue'
-// import { N } from 'vue-router/dist/useApi-D6ckOsFy.js'
 import Navbar from '@/components/layout/Navbar2.vue'
 import Footer from '@/components/footer/Footer.vue'
 
@@ -95,44 +94,45 @@ const toggleItem = (number) => {
 <template>
   <section class="relative overflow-hidden bg-[#07080b] text-white">
     <Navbar />
+
     <div class="pointer-events-none absolute inset-0">
-      <div class="absolute left-[-12%] top-24 h-[440px] w-[440px] rounded-full bg-violet-600/[0.12] blur-[130px]"></div>
-      <div class="absolute right-[-8%] top-28 h-[540px] w-[540px] rounded-full bg-fuchsia-500/10 blur-[150px]"></div>
+      <div class="absolute left-[-12%] top-24 h-110 w-110 rounded-full bg-violet-600/12 blur-[130px]"></div>
+      <div class="absolute right-[-8%] top-28 h-140 w-140 rounded-full bg-fuchsia-500/10 blur-[150px]"></div>
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.12),transparent_48%)]"></div>
     </div>
 
-    <div class="relative mx-auto max-w-475 px-4 py-14 sm:px-6 lg:py-20">
+    <div class="relative mx-auto max-w-350 px-4 pt-12 sm:px-6 lg:pt-16">
       <div class="max-w-4xl">
-        <h1 class="text-5xl font-bold tracking-tight text-white md:text-7xl">
+        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
           FAQ — Часті запитання
         </h1>
 
-        <p class="mt-8 max-w-3xl text-lg leading-8 text-white/70 md:text-2xl md:leading-10">
+        <p class="mt-6 max-w-3xl text-base leading-7 text-white/70 md:text-lg md:leading-8">
           Відповіді на найпоширеніші запитання про створення пісень на замовлення.
         </p>
       </div>
 
-      <div class="mt-16 grid gap-4">
+      <div class="mt-10 grid gap-4">
         <article
           v-for="item in faqItems"
           :key="item.number"
-          class="grid min-h-[140px] grid-cols-[54px_minmax(0,1fr)_44px] gap-4 rounded-xl border border-white/10 bg-[#10131a]/75 px-5 py-5 transition hover:border-violet-400/[0.35] hover:bg-[#121722]/80 sm:grid-cols-[72px_minmax(0,1fr)_88px_44px] sm:items-start sm:gap-6 sm:px-6"
+          class="grid min-h-28 grid-cols-[48px_minmax(0,1fr)_40px] gap-3 rounded-xl border border-white/10 bg-[#10131a]/75 px-4 py-4 transition hover:border-violet-400/35 hover:bg-[#121722]/80 sm:grid-cols-[64px_minmax(0,1fr)_44px] sm:gap-5 sm:px-6 sm:py-5"
         >
           <div
-            class="flex h-12 w-12 items-center self-center justify-center rounded-full bg-violet-600 text-lg font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.5)] sm:h-14 sm:w-14 sm:text-xl"
+            class="flex h-11 w-11 items-center justify-center self-center rounded-full bg-violet-600 text-base font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.5)] sm:h-12 sm:w-12 sm:text-lg"
           >
             {{ item.number }}
           </div>
 
-          <div class="min-w-0">
-            <h2 class="text-xl font-semibold leading-tight text-white md:text-2xl">
+          <div class="min-w-0 self-center">
+            <h2 class="text-lg font-semibold leading-tight text-white md:text-xl">
               {{ item.title }}
             </h2>
 
             <div
               :id="`faq-answer-${item.number}`"
               v-show="openItems.has(item.number)"
-              class="mt-3 max-w-3xl space-y-1 text-base leading-7 text-white/65 md:text-lg"
+              class="mt-3 max-w-3xl space-y-1 text-sm leading-6 text-white/65 md:text-base md:leading-7"
             >
               <p
                 v-for="(line, index) in item.content"
@@ -145,20 +145,15 @@ const toggleItem = (number) => {
                 >
                   ♪
                 </span>
+
                 <span>{{ line }}</span>
               </p>
             </div>
           </div>
 
-          <!-- <div class="hidden justify-self-end sm:block">
-            <div class="flex h-20 w-20 items-center justify-center rounded-lg border border-violet-400/30 bg-violet-500/[0.03] text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
-              icon
-            </div>
-          </div> -->
-
           <button
             type="button"
-            class="col-start-3 row-start-1 flex h-10 w-10 items-center justify-center justify-self-end rounded-full text-3xl leading-none text-violet-400 transition hover:bg-violet-500/10 hover:text-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-500/70 sm:col-start-4"
+            class="flex h-10 w-10 items-center justify-center self-center justify-self-end rounded-full text-2xl leading-none text-violet-400 transition hover:bg-violet-500/10 hover:text-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-500/70"
             :aria-expanded="openItems.has(item.number)"
             :aria-controls="`faq-answer-${item.number}`"
             @click="toggleItem(item.number)"
@@ -170,11 +165,13 @@ const toggleItem = (number) => {
             >
               ˅
             </span>
+
             <span class="sr-only">Показати або сховати відповідь</span>
           </button>
         </article>
       </div>
     </div>
+
     <Footer />
   </section>
 </template>

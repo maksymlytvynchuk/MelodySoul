@@ -32,39 +32,42 @@ const steps = [
 ]
 </script>
 
+Ось що тут варто змінити під 100% zoom: менший заголовок, компактніші mobile-картки, валідні arbitrary класи замість
+max-w-65, bg-white/4, і більш стабільний desktop layout.
+
 <template>
-    <section id="how-it-works" class="mx-auto mt-6 mb-6 max-w-475 px-4 sm:px-6">
+    <section id="how-it-works" class="mx-auto mb-6 mt-6 max-w-350 px-4 sm:px-6">
         <div class="flex flex-col">
-            <h2 class="mb-8 text-left text-3xl font-bold text-white lg:text-center lg:text-4xl">
+            <h2 class="mb-6 text-left text-2xl font-bold text-white lg:text-center lg:text-3xl">
                 Як це працює?
             </h2>
 
             <!-- Mobile / Tablet -->
             <div class="relative lg:hidden">
-                <div class="absolute left-7 top-7 bottom-7 w-px border-l border-dashed border-white/25"></div>
+                <div class="absolute bottom-7 left-6 top-7 w-px border-l border-dashed border-white/25"></div>
 
                 <div class="grid gap-4">
                     <div v-for="step in steps" :key="step.title"
-                        class="relative grid min-w-0 grid-cols-[56px_minmax(0,1fr)] gap-4">
+                        class="relative grid min-w-0 grid-cols-[48px_minmax(0,1fr)] gap-4">
                         <div
-                            class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-violet-400/40 bg-violet-600 text-lg font-semibold text-white shadow-[0_0_25px_rgba(139,92,246,0.45)]">
+                            class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-violet-400/40 bg-violet-600 text-base font-semibold text-white shadow-[0_0_25px_rgba(139,92,246,0.45)]">
                             {{ step.number }}
                         </div>
 
                         <div
-                            class="flex min-w-0 items-center justify-between gap-4 rounded-xl border border-white/5 bg-[#111317]/90 px-4 py-4 shadow-[0_10px_35px_rgba(0,0,0,0.25)]">
+                            class="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-white/5 bg-[#111317]/90 px-4 py-4 shadow-[0_10px_35px_rgba(0,0,0,0.25)]">
                             <div class="min-w-0">
-                                <h3 class="text-lg font-semibold leading-snug text-white">
+                                <h3 class="text-base font-semibold leading-snug text-white sm:text-lg">
                                     {{ step.title }}
                                 </h3>
 
-                                <p class="mt-2 text-sm leading-relaxed text-white/60">
+                                <p class="mt-2 text-sm leading-6 text-white/60">
                                     {{ step.description }}
                                 </p>
                             </div>
 
                             <div
-                                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/4 text-violet-400">
+                                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/4 text-violet-400">
                                 <svg v-if="step.icon === 'edit'" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-7 w-7">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -93,35 +96,37 @@ const steps = [
                     </div>
                 </div>
             </div>
-            <button
-                @click="isOrderContactOpen = true"
-                class="w-full mt-4 rounded-2xl bg-linear-to-r from-violet-600 to-violet-500 px-6 py-4 text-base font-medium transition hover:scale-105 lg:hidden">
+
+            <button @click="isOrderContactOpen = true"
+                class="mt-4 inline-flex w-full items-center justify-center whitespace-nowrap rounded-2xl bg-linear-to-r from-violet-600 to-violet-500 px-6 py-4 text-center text-base font-medium transition hover:scale-105 lg:hidden">
                 Замовити пісню
             </button>
+
             <!-- Desktop -->
-            <div class="hidden lg:flex lg:w-full lg:items-start lg:justify-center">
-                <div class="flex w-full items-start justify-between">
+            <div class="hidden lg:block">
+                <div class="grid grid-cols-[1fr_56px_1fr_56px_1fr_56px_1fr] items-start gap-4">
                     <template v-for="(step, index) in steps" :key="step.title">
                         <div class="flex min-w-0 items-start gap-4">
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-violet-400/40 bg-violet-600 text-xl font-semibold text-white shadow-[0_0_25px_rgba(139,92,246,0.45)]">
+                                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-violet-400/40 bg-violet-600 text-lg font-semibold text-white shadow-[0_0_25px_rgba(139,92,246,0.45)]">
                                 {{ step.number }}
                             </div>
 
-                            <div class="min-w-0 max-w-65">
-                                <h3 class="text-lg font-semibold leading-snug text-white">
+                            <div class="min-w-0">
+                                <h3 class="text-base font-semibold leading-snug text-white xl:text-lg">
                                     {{ step.title }}
                                 </h3>
 
-                                <p class="mt-2 text-base leading-relaxed text-white/60">
+                                <p class="mt-2 text-sm leading-6 text-white/60 xl:text-base">
                                     {{ step.description }}
                                 </p>
                             </div>
                         </div>
 
-                        <div v-if="index !== steps.length - 1" class="flex shrink-0 items-center pt-5 text-white/45">
+                        <div v-if="index !== steps.length - 1"
+                            class="flex shrink-0 items-center justify-center pt-5 text-white/45">
                             <span
-                                class="h-0.5 w-14 rounded-full bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.4)_0,rgba(255,255,255,0.4)_10px,transparent_10px,transparent_14px)]"></span>
+                                class="h-0.5 w-10 rounded-full bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.4)_0,rgba(255,255,255,0.4)_10px,transparent_10px,transparent_14px)] xl:w-12"></span>
 
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
@@ -134,6 +139,7 @@ const steps = [
                 </div>
             </div>
         </div>
+
         <OrderContactModal v-model:open="isOrderContactOpen" />
     </section>
 </template>

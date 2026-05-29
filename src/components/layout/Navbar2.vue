@@ -33,74 +33,108 @@ const isActiveLink = (to) => {
 </script>
 
 <template>
-    <header class="sticky top-0 z-50 border-b border-white/5 bg-[#07080b]/80 backdrop-blur-xl">
-        <div class="mx-auto max-w-475 px-6">
-            <div class="flex h-20 items-center justify-between">
-                <!-- Logo -->
-                <RouterLink to="/" class="flex items-center gap-3" @click="closeMenu">
-                    <img :src="logo" alt="MelodySoul Logo" class="h-9 w-11 lg:h-11 lg:w-13">
+  <header
+    class="top-0 z-50 w-full border-b border-white/5 bg-[#07080b]/80 backdrop-blur-xl"
+    :class="isMenuOpen ? 'fixed' : 'sticky'"
+  >
+    <div class="mx-auto max-w-350 px-4 sm:px-6">
+      <div class="flex h-16 items-center justify-between sm:h-20">
+        <!-- Logo -->
+        <RouterLink to="/" class="flex min-w-0 items-center gap-2 sm:gap-3" @click="closeMenu">
+          <img
+            :src="logo"
+            alt="MelodySoul Logo"
+            class="h-8 w-10 shrink-0 lg:h-10 lg:w-12"
+          >
 
-                    <span class="text-2xl font-semibold tracking-tight text-white lg:text-3xl">
-                        MelodySoul
-                    </span>
-                </RouterLink>
+          <span class="truncate text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-3xl">
+            MelodySoul
+          </span>
+        </RouterLink>
 
-                <!-- Desktop nav -->
-                <nav class="hidden items-center lg:flex lg:gap-6 xl:gap-10">
-                    <RouterLink v-for="link in navLinks" :key="link.name" :to="link.to"
-                        class="relative py-7 font-medium transition-colors lg:text-sm xl:text-lg"
-                        :class="isActiveLink(link.to) ? 'text-white' : 'text-white/80 hover:text-violet-300'">
-                        {{ link.name }}
+        <!-- Desktop nav -->
+        <nav class="hidden items-center lg:flex lg:gap-5 xl:gap-8">
+          <RouterLink
+            v-for="link in navLinks"
+            :key="link.name"
+            :to="link.to"
+            class="relative whitespace-nowrap py-6 font-medium transition-colors lg:text-sm xl:text-base"
+            :class="isActiveLink(link.to) ? 'text-white' : 'text-white/80 hover:text-violet-300'"
+          >
+            {{ link.name }}
 
-                        <span class="absolute bottom-0 left-0 h-0.5 w-full bg-violet-500 transition-transform"
-                            :class="isActiveLink(link.to) ? 'scale-x-100' : 'scale-x-0'"></span>
-                    </RouterLink>
-                </nav>
-
-                <!-- Desktop actions -->
-                <div class="hidden items-center gap-4 lg:flex">
-                    <button @click="isOrderContactOpen = true"
-                        class="rounded-xl bg-linear-to-r from-violet-600 to-violet-500 px-6 py-3 font-medium text-white transition hover:scale-105 lg:text-sm xl:text-lg">
-                        Замовити пісню
-                    </button>
-                </div>
-
-                <!-- Mobile burger -->
-                <button type="button"
-                    class="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 lg:hidden"
-                    @click="isMenuOpen = !isMenuOpen" aria-label="Відкрити меню">
-                    <div class="relative h-5 w-5">
-                        <span class="absolute left-0 top-0 h-0.5 w-5 rounded bg-white transition-all duration-300"
-                            :class="isMenuOpen ? 'translate-y-2 rotate-45' : ''"></span>
-                        <span class="absolute left-0 top-2 h-0.5 w-5 rounded bg-white transition-all duration-300"
-                            :class="isMenuOpen ? 'opacity-0' : ''"></span>
-                        <span class="absolute left-0 top-4 h-0.5 w-5 rounded bg-white transition-all duration-300"
-                            :class="isMenuOpen ? '-translate-y-2 -rotate-45' : ''"></span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Mobile menu -->
-    <div class="fixed inset-0 z-40 bg-[#07080b] px-6 pt-24 transition-opacity duration-300 lg:hidden"
-        :class="isMenuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'">
-        <nav class="flex w-full flex-col items-center gap-5">
-            <RouterLink v-for="link in navLinks" :key="link.name" :to="link.to" class="text-lg font-medium transition"
-                :class="isActiveLink(link.to) ? 'text-violet-300' : 'text-white/85 hover:text-violet-300'"
-                @click="closeMenu">
-                {{ link.name }}
-            </RouterLink>
+            <span
+              class="absolute bottom-0 left-0 h-0.5 w-full bg-violet-500 transition-transform"
+              :class="isActiveLink(link.to) ? 'scale-x-100' : 'scale-x-0'"
+            ></span>
+          </RouterLink>
         </nav>
 
-        <div class="mt-8 flex w-full flex-col gap-3">
-            <button
-                class="rounded-xl bg-linear-to-r from-violet-600 to-violet-500 px-5 py-3 text-center text-lg font-semibold text-white"
-                @click="isOrderContactOpen = true; closeMenu()">
-                Замовити пісню
-            </button>
+        <!-- Desktop actions -->
+        <div class="hidden items-center gap-4 lg:flex">
+          <button
+            @click="isOrderContactOpen = true"
+            class="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-linear-to-r from-violet-600 to-violet-500 px-5 py-3 text-sm font-medium text-white transition hover:scale-105 xl:text-base"
+          >
+            Замовити пісню
+          </button>
         </div>
-    </div>
 
-    <OrderContactModal v-model:open="isOrderContactOpen" />
+        <!-- Mobile burger -->
+        <button
+          type="button"
+          class="relative z-50 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 sm:h-11 sm:w-11 lg:hidden"
+          @click="isMenuOpen = !isMenuOpen"
+          aria-label="Відкрити меню"
+        >
+          <div class="relative h-5 w-5">
+            <span
+              class="absolute left-0 top-0 h-0.5 w-5 rounded bg-white transition-all duration-300"
+              :class="isMenuOpen ? 'translate-y-2 rotate-45' : ''"
+            ></span>
+            <span
+              class="absolute left-0 top-2 h-0.5 w-5 rounded bg-white transition-all duration-300"
+              :class="isMenuOpen ? 'opacity-0' : ''"
+            ></span>
+            <span
+              class="absolute left-0 top-4 h-0.5 w-5 rounded bg-white transition-all duration-300"
+              :class="isMenuOpen ? '-translate-y-2 -rotate-45' : ''"
+            ></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div v-if="isMenuOpen" class="h-16 sm:h-20 lg:hidden"></div>
+
+  <!-- Mobile menu -->
+  <div
+    class="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-[#07080b] px-5 pb-6 pt-5 transition-opacity duration-300 sm:top-20 sm:px-6 sm:pb-8 sm:pt-6 lg:hidden"
+    :class="isMenuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'"
+  >
+    <nav class="flex w-full flex-col items-center gap-3 sm:gap-5">
+      <RouterLink
+        v-for="link in navLinks"
+        :key="link.name"
+        :to="link.to"
+        class="text-base font-medium transition sm:text-lg"
+        :class="isActiveLink(link.to) ? 'text-violet-300' : 'text-white/85 hover:text-violet-300'"
+        @click="closeMenu"
+      >
+        {{ link.name }}
+      </RouterLink>
+    </nav>
+
+    <div class="mt-6 flex w-full flex-col gap-3 sm:mt-8">
+      <button
+        class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-linear-to-r from-violet-600 to-violet-500 px-5 py-3 text-center text-base font-semibold text-white sm:text-lg"
+        @click="isOrderContactOpen = true; closeMenu()"
+      >
+        Замовити пісню
+      </button>
+    </div>
+  </div>
+
+  <OrderContactModal v-model:open="isOrderContactOpen" />
 </template>
