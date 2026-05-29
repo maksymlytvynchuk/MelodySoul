@@ -9,7 +9,7 @@ const isOrderContactOpen = ref(false)
 // import InstagramIcon from '@/assets/images/footer/Instagram_black.svg'
 // import TelegramIcon from '@/assets/images/footer/Telegram_black.svg'
 // import ViberIcon from '@/assets/images/footer/Viber_black.svg'
-// import WhatsappIcon from '@/assets/images/footer/Whatsapp_black.svg'
+// import WhatsappIcon from '@/assets/images/footer/WhatsApp_black.svg'
 
 // const isFlipped = ref(false)
 
