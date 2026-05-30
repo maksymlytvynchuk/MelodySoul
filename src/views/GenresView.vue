@@ -77,7 +77,7 @@ const genres = [
 </script>
 
 <template>
-    <section class="min-h-screen bg-[#07080b] text-white">
+    <section class="relative overflow-hidden bg-[#07080b] text-white">
         <Navbar />
 
     <!-- <main class="relative overflow-hidden"> -->
