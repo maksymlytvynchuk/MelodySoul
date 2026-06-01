@@ -130,6 +130,10 @@ onMounted(() => {
 watch(isPlaylistOpen, async (open) => {
   // OPEN
   if (open) {
+    if (mainWaveSurfer.value?.isPlaying()) {
+      mainWaveSurfer.value.pause()
+      mainIsPlaying.value = false
+    }
     await nextTick()
 
     modalWaveSurfer.value = createWaveSurfer(
@@ -398,9 +402,9 @@ function formatTime(sec) {
               <Transition enter-active-class="transition duration-300 ease-out" enter-from-class="opacity-0"
                 enter-to-class="opacity-100" leave-active-class="transition duration-200 ease-in"
                 leave-from-class="opacity-100" leave-to-class="opacity-0">
-                <div v-if="isPlaylistOpen" class="fixed inset-0 z-9999 flex items-center justify-center">
-                  <!-- BACKDROP -->
-                  <div class="absolute inset-0 bg-black/70 backdrop-blur-md" @click="isPlaylistOpen = false"></div>
+                <div v-if="isPlaylistOpen"
+                  class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4">
+                  <div class="absolute inset-0" @click="isPlaylistOpen = false"></div>
 
                   <!-- MODAL -->
                   <Transition enter-active-class="transition duration-300 ease-out"
@@ -410,7 +414,7 @@ function formatTime(sec) {
                     leave-from-class="opacity-100 scale-100 translate-y-0"
                     leave-to-class="opacity-0 scale-90 translate-y-6">
                     <div
-                      class="relative z-10 w-full max-w-xl overflow-hidden rounded-4xl border border-white/10 bg-[#111214]/95 shadow-[0_0_80px_rgba(139,92,246,0.25)] backdrop-blur-2xl">
+                      class="relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#111214] shadow-[0_0_36px_rgba(139,92,246,0.18)]">
                       <!-- HEADER -->
                       <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
                         <h3 class="text-xl font-semibold text-white">
