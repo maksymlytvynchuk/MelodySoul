@@ -15,11 +15,12 @@ import qualityIcon from '@/assets/images/hero/term_and_quality.png'
 
 import star from '@/assets/images/hero/star.png'
 
-import song1 from '@/assets/audio/audio.mp3'
-import song2 from '@/assets/audio/wedding.mp3'
-import song3 from '@/assets/audio/audio.mp3'
-import song1Peaks from '@/assets/audio-peaks/audio-peaks.json'
-import song2Peaks from '@/assets/audio-peaks/wedding-peaks.json'
+import song1 from '@/assets/audio/happy_birthday.mp3'
+import song2 from '@/assets/audio/for_military.mp3'
+import song3 from '@/assets/audio/wedding_story.mp3'
+import song1Peaks from '@/assets/audio-peaks/happy_birthday_peaks.json'
+import song2Peaks from '@/assets/audio-peaks/for_military_peaks.json'
+import song3Peaks from '@/assets/audio-peaks/wedding_story_peaks.json'
 
 const route = useRoute()
 
@@ -30,35 +31,27 @@ const features = [
   { name: 'Швидко та якісно', icon_path: qualityIcon },
 ]
 
-const tracks = [
+const rawTracks = [
   {
-    title: 'Пісня для коханої',
+    title: 'Привітання з Днем Народження',
     src: song1,
-    duration: '02:45',
+    // duration: '03:16',
     peaks: song1Peaks.data,
   },
   {
-    title: 'Весільна історія',
+    title: 'Для військового',
     src: song2,
-    duration: '03:12',
+    // duration: '02:33',
     peaks: song2Peaks.data,
   },
   {
-    title: 'Спогади',
+    title: 'Весільна історія',
     src: song3,
-    duration: '02:58',
-    peaks: song1Peaks.data,
+    // duration: '03:52',
+    peaks: song3Peaks.data,
   },
 ]
-
-// const avatars = [
-//   'https://i.pravatar.cc/40?img=1',
-//   'https://i.pravatar.cc/40?img=2',
-//   'https://i.pravatar.cc/40?img=3',
-//   'https://i.pravatar.cc/40?img=4',
-// ]
-
-const isOrderContactOpen = ref(false)
+const tracks = ref([])
 
 const mainWaveform = ref(null)
 const modalWaveform = ref(null)
@@ -71,8 +64,8 @@ const modalIsPlaying = ref(false)
 
 const isPlaylistOpen = ref(false)
 
-const mainTrack = ref(tracks[0])
-const modalTrack = ref(tracks[0])
+const mainTrack = ref(null)
+const modalTrack = ref(null)
 
 const duration = ref('0:00')
 
@@ -82,16 +75,12 @@ const createWaveSurfer = (container) => {
 
     waveColor: '#6d6a6e',
     progressColor: '#8b5cf6',
-
     cursorColor: 'transparent',
 
     barWidth: 2,
     barGap: 2,
-
     height: 70,
 
-    // responsive: true,
-    // minPxPerSec: 30,
     fillParent: true,
     autoscroll: false,
     normalize: true,
@@ -99,13 +88,36 @@ const createWaveSurfer = (container) => {
   })
 }
 
-onBeforeUnmount(() => {
-  mainWaveSurfer.value?.destroy()
-  modalWaveSurfer.value?.destroy()
-})
+const loadTrackDuration = (track) => {
+  return new Promise((resolve) => {
+    const audio = new Audio(track.src)
 
-onMounted(() => {
-  // MAIN PLAYER
+    audio.preload = 'metadata'
+
+    audio.addEventListener('loadedmetadata', () => {
+      resolve({
+        ...track,
+        duration: formatTime(audio.duration),
+      })
+    })
+
+    audio.addEventListener('error', () => {
+      resolve({
+        ...track,
+        duration: '0:00',
+      })
+    })
+  })
+}
+
+onMounted(async () => {
+  tracks.value = await Promise.all(
+    rawTracks.map(loadTrackDuration)
+  )
+
+  mainTrack.value = tracks.value[0]
+  modalTrack.value = tracks.value[0]
+
   mainWaveSurfer.value = createWaveSurfer(
     mainWaveform.value
   )
@@ -126,14 +138,8 @@ onMounted(() => {
   })
 })
 
-// CREATE MODAL PLAYER ONLY AFTER OPEN
 watch(isPlaylistOpen, async (open) => {
-  // OPEN
   if (open) {
-    if (mainWaveSurfer.value?.isPlaying()) {
-      mainWaveSurfer.value.pause()
-      mainIsPlaying.value = false
-    }
     await nextTick()
 
     modalWaveSurfer.value = createWaveSurfer(
@@ -152,10 +158,8 @@ watch(isPlaylistOpen, async (open) => {
     return
   }
 
-  // CLOSE
   if (modalWaveSurfer.value) {
     modalWaveSurfer.value.destroy()
-
     modalWaveSurfer.value = null
   }
 
@@ -183,20 +187,17 @@ const changeModalTrack = (track) => {
 
   if (!modalWaveSurfer.value) return
 
-  modalIsPlaying.value = false
-
   modalWaveSurfer.value.load(
     track.src,
     track.peaks
   )
 
-  modalWaveSurfer.value.once('ready', async () => {
-    await modalWaveSurfer.value.play()
-    modalIsPlaying.value = true
-  })
+  modalIsPlaying.value = false
 }
 
 function formatTime(sec) {
+  if (!Number.isFinite(sec)) return '0:00'
+
   const minutes = Math.floor(sec / 60)
 
   const seconds = Math.floor(sec % 60)
@@ -367,7 +368,7 @@ function formatTime(sec) {
                 <div class="min-w-0">
                   <div class="mb-3 flex min-w-0 items-center justify-between gap-3 sm:gap-4">
                     <div class="min-w-0 truncate text-base font-medium text-white sm:text-lg">
-                      {{ mainTrack.title }}
+                      {{ mainTrack?.title }}
                     </div>
 
                     <div class="shrink-0 text-sm text-white/60">
@@ -376,7 +377,7 @@ function formatTime(sec) {
                   </div>
 
                   <!-- WAVEFORM -->
-                  <div ref="mainWaveform" class="waveform h-16 w-full min-w-0 overflow-hidden rounded-xl"></div>
+                  <div ref="mainWaveform" class="waveform h-17.5 w-full min-w-0 overflow-hidden rounded-xl"></div>
                 </div>
               </div>
 
@@ -464,17 +465,23 @@ function formatTime(sec) {
                       <div class="max-h-[70vh] overflow-y-auto">
                         <button v-for="track in tracks" :key="track.title" @click="changeModalTrack(track)"
                           class="flex w-full items-center justify-between border-b border-white/5 px-6 py-5 text-left transition last:border-none hover:bg-white/5"
-                          :class="modalTrack.title === track.title
+                          :class="modalTrack?.title === track.title
                             ? 'bg-violet-500/10'
                             : ''
                             ">
                           <div class="flex items-center gap-4">
                             <!-- ACTIVE ICON -->
-                            <div class="flex h-12 w-12 items-center justify-center rounded-full"
-                              :class="modalTrack.title === track.title ? 'bg-violet-500' : 'bg-white/5'">
-                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                                stroke="currentColor" class="h-5 w-5"
-                                :class="modalTrack.title === track.title ? 'text-white' : 'text-white/70'">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-full" :class="modalTrack?.title === track.title
+                              ? 'bg-violet-500'
+                              : 'bg-white/5'
+                              ">
+                              <svg v-if="modalTrack?.title === track.title" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="white" class="h-6 w-6">
+                                <path d="M8 5v14l11-7z" />
+                              </svg>
+
+                              <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2" stroke="currentColor" class="h-5 w-5 text-white/70">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13" />
                                 <circle cx="6" cy="18" r="3" />
                                 <circle cx="18" cy="16" r="3" />
@@ -488,14 +495,14 @@ function formatTime(sec) {
                               </div>
 
                               <div class="mt-1 text-sm text-white/50">
-                                MelodyCraft Original
+                                MelodySoul Original
                               </div>
                             </div>
                           </div>
 
                           <!-- DURATION -->
                           <div class="text-sm text-white/50">
-                            {{ track.duration }}
+                            {{ track.duration || '...' }}
                           </div>
                         </button>
                       </div>
