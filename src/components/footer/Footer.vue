@@ -3,7 +3,7 @@ import { RouterLink, useRoute } from 'vue-router'
 
 import InstagramIcon from '@/assets/images/footer/Instagram_black.svg'
 import TelegramIcon from '@/assets/images/footer/Telegram_black.svg'
-import ViberIcon from '@/assets/images/footer/Viber_black.svg'
+import TikTokIcon from '@/assets/images/footer/TikTok_black.svg'
 import WhatsappIcon from '@/assets/images/footer/WhatsApp_black.svg'
 
 const route = useRoute()
@@ -19,10 +19,10 @@ const footerLinks = [
 ]
 
 const socialLinks = [
-  { name: 'Instagram', href: '#', icon: InstagramIcon },
-  { name: 'Telegram', href: '#', icon: TelegramIcon },
-  { name: 'Viber', href: '#', icon: ViberIcon },
-  { name: 'WhatsApp', href: '#', icon: WhatsappIcon },
+  { name: 'Instagram', href: 'https://www.instagram.com/melodysoul?igsh=MWdkaXZmYWplcDU4OQ%3D%3D', icon: InstagramIcon },
+  { name: 'Telegram', href: 'https://t.me/melody_sou1', icon: TelegramIcon },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@melodysoul52', icon: TikTokIcon },
+  { name: 'WhatsApp', href: 'https://wa.me/380938432056', icon: WhatsappIcon },
 ]
 
 const isActiveLink = (to) => {

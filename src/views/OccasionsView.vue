@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 import OrderContactModal from '@/components/order_card/OrderContactModal.vue'
-import Navbar from '@/components/layout/Navbar2.vue'
+import Navbar from '@/components/layout/Navbar.vue'
 import HowItWork from '@/components/how_it_work/HowItWork.vue'
 import Footer from '@/components/footer/Footer.vue'
 

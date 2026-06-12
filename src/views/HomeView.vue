@@ -1,11 +1,11 @@
 <script setup>
-import Navbar from '@/components/layout/Navbar2.vue'
-import HeroSection from '@/components/hero/HeroSection2.vue'
-import Occasions from '@/components/occasions/Occasions2.vue'
+import Navbar from '@/components/layout/Navbar.vue'
+import HeroSection from '@/components/hero/HeroSection.vue'
+import Occasions from '@/components/occasions/Occasions.vue'
 import Features from '@/components/features/Features.vue'
 import HowItWork from '@/components/how_it_work/HowItWork.vue'
 import Reviews from '@/components/reviews/Reviews.vue'
-import OrderCard from '@/components/order_card/OrderCard2.vue'
+import OrderCard from '@/components/order_card/OrderCard.vue'
 import Footer from '@/components/footer/Footer.vue'
 </script>
 

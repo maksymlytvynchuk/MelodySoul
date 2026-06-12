@@ -3,7 +3,7 @@ import { onBeforeUnmount, watch } from 'vue'
 
 import InstagramIcon from '@/assets/images/footer/Instagram_black.svg'
 import TelegramIcon from '@/assets/images/footer/Telegram_black.svg'
-import ViberIcon from '@/assets/images/footer/Viber_black.svg'
+import TikTikIcon from '@/assets/images/footer/TikTok_black.svg'
 import WhatsappIcon from '@/assets/images/footer/WhatsApp_black.svg'
 
 const props = defineProps({
@@ -19,28 +19,28 @@ const contactLinks = [
   {
     name: 'Telegram',
     description: 'Написати в Telegram',
-    href: 'https://t.me/Maxim15',
+    href: 'https://t.me/melody_sou1',
     icon: TelegramIcon,
     bg: 'bg-[#2AABEE]',
   },
   {
-    name: 'Viber',
-    description: 'Написати у Viber',
-    href: 'viber://chat?number=%2B380934644284',
-    icon: ViberIcon,
-    bg: 'bg-[#7360F2]',
+    name: 'TikTok',
+    description: 'Написати в TikTok',
+    href: 'https://tiktok.com/@melodysoul52',
+    icon: TikTikIcon,
+    bg: 'bg-[#000000]',
   },
   {
     name: 'WhatsApp',
     description: 'Написати у WhatsApp',
-    href: 'https://wa.me/380934644284',
+    href: 'https://wa.me/380938432056',
     icon: WhatsappIcon,
     bg: 'bg-[#25D366]',
   },
   {
     name: 'Instagram',
     description: 'Написати в Instagram',
-    href: 'https://instagram.com/maximlytvin4uk',
+    href: 'https://instagram.com/melodysoul',
     icon: InstagramIcon,
     bg: 'bg-linear-to-br from-[#feda75] via-[#d62976] to-[#4f5bd5]',
   },
@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
                   <img
                     :src="link.icon"
                     :alt="link.name"
-                    class="h-6 w-6 object-contain invert"
+                    class="h-7 w-7 object-contain invert"
                   >
                 </span>
 

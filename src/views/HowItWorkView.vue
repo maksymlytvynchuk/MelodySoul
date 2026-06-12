@@ -1,8 +1,8 @@
 <script setup>
 import { ref } from 'vue'
-import Navbar from '@/components/layout/Navbar2.vue'
+import Navbar from '@/components/layout/Navbar.vue'
 import Footer from '@/components/footer/Footer.vue'
-import OrderCard from '@/components/order_card/OrderCard2.vue'
+import OrderCard from '@/components/order_card/OrderCard.vue'
 
 import firstStepIcon from '@/assets/images/how_it_work_view/first_step.png'
 import secondStepIcon from '@/assets/images/how_it_work_view/second_step.png'

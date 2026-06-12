@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import Navbar from '@/components/layout/Navbar2.vue'
+import Navbar from '@/components/layout/Navbar.vue'
 import Footer from '@/components/footer/Footer.vue'
 
 const faqItems = [

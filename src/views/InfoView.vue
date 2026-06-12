@@ -1,5 +1,5 @@
 <script setup>
-import Occasions from '@/components/occasions/Occasions2.vue'
+import Occasions from '@/components/occasions/Occasions.vue'
 import Features from '@/components/features/Features.vue'
 import HowItWork from '@/components/how_it_work/HowItWork.vue'
 import Reviews from '@/components/reviews/Reviews.vue'
