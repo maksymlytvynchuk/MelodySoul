@@ -141,6 +141,11 @@ onMounted(async () => {
 
 watch(isPlaylistOpen, async (open) => {
   if (open) {
+    if (mainWaveSurfer.value?.isPlaying()) {
+      mainWaveSurfer.value.pause()
+      mainIsPlaying.value = false
+    }
+
     await nextTick()
 
     modalWaveSurfer.value = createWaveSurfer(
