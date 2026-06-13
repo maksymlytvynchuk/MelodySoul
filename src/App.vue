@@ -11,8 +11,8 @@ import { RouterView } from 'vue-router';
   <div>
     <!-- <HomeView /> -->
     <!-- <InfoView /> -->
-    <RouterView />
     <Analytics />
+    <RouterView />
   </div>
 </template>
 
