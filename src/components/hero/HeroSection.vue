@@ -425,7 +425,7 @@ function formatTime(sec) {
                     leave-from-class="opacity-100 scale-100 translate-y-0"
                     leave-to-class="opacity-0 scale-90 translate-y-6">
                     <div
-                      class="relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-xl overflow-hidden rounded-4xl border border-white/10 bg-[#111214] shadow-[0_0_36px_rgba(139,92,246,0.18)]">
+                      class="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-4xl border border-white/10 bg-[#111214] shadow-[0_0_36px_rgba(139,92,246,0.18)]">
                       <!-- HEADER -->
                       <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
                         <h3 class="text-xl font-semibold text-white">
@@ -472,16 +472,16 @@ function formatTime(sec) {
                       </div>
 
                       <!-- TRACKS -->
-                      <div class="max-h-[70vh] overflow-y-auto">
+                      <div class="min-h-0 flex-1 overflow-y-auto">
                         <button v-for="track in tracks" :key="track.title" @click="changeModalTrack(track)"
                           class="flex w-full items-center justify-between border-b border-white/5 px-6 py-5 text-left transition last:border-none hover:bg-white/5"
                           :class="modalTrack?.title === track.title
                             ? 'bg-violet-500/10'
                             : ''
                             ">
-                          <div class="flex items-center gap-4">
+                          <div class="flex min-w-0 items-center gap-4">
                             <!-- ACTIVE ICON -->
-                            <div class="flex h-12 w-12 items-center justify-center rounded-full" :class="modalTrack?.title === track.title
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full" :class="modalTrack?.title === track.title
                               ? 'bg-violet-500'
                               : 'bg-white/5'
                               ">
@@ -495,18 +495,18 @@ function formatTime(sec) {
 
                             <!-- TEXT -->
                             <div>
-                              <div class="text-lg font-medium text-white">
+                              <div class="text-base sm:text-lg font-medium text-white">
                                 {{ track.title }}
                               </div>
 
-                              <div class="mt-1 text-sm text-white/50">
+                              <div class="mt-1 truncate text-xs sm:text-sm text-white/50">
                                 MelodySoul Original
                               </div>
                             </div>
                           </div>
 
                           <!-- DURATION -->
-                          <div class="text-sm text-white/50">
+                          <div class="shrink-0 text-sm text-white/50">
                             {{ track.duration || '...' }}
                           </div>
                         </button>
