@@ -18,9 +18,11 @@ import star from '@/assets/images/hero/star.png'
 import song1 from '@/assets/audio/happy_birthday.mp3'
 import song2 from '@/assets/audio/for_military.mp3'
 import song3 from '@/assets/audio/wedding_story.mp3'
+import song4 from '@/assets/audio/for_friend.mp3'
 import song1Peaks from '@/assets/audio-peaks/happy_birthday_peaks.json'
 import song2Peaks from '@/assets/audio-peaks/for_military_peaks.json'
 import song3Peaks from '@/assets/audio-peaks/wedding_story_peaks.json'
+import song4Peaks from '@/assets/audio-peaks/for_friend_peaks.json'
 
 const route = useRoute()
 
@@ -49,6 +51,12 @@ const rawTracks = [
     src: song3,
     // duration: '03:52',
     peaks: song3Peaks.data,
+  },
+  {
+    title: 'Для друга',
+    src: song4,
+    // duration: '03:52',
+    peaks: song4Peaks.data,
   },
 ]
 const tracks = ref([])
